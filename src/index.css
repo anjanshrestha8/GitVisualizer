@@ -1,0 +1,73 @@
+:root {
+  color-scheme: dark;
+  --bg: #0d1117;
+  --panel: #161b22;
+  --border: #30363d;
+  --text: #c9d1d9;
+  --muted: #8b949e;
+  --accent: #58a6ff;
+  font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+* { box-sizing: border-box; }
+html, body, #root { height: 100%; margin: 0; }
+body { background: var(--bg); color: var(--text); }
+
+.app { display: flex; flex-direction: column; height: 100%; }
+.app__main { flex: 1; min-height: 0; position: relative; }
+
+/* Header */
+.header {
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 10px 16px; background: var(--panel); border-bottom: 1px solid var(--border);
+  gap: 16px; flex-wrap: wrap;
+}
+.header__left, .header__right { display: flex; align-items: center; gap: 14px; }
+.header__title { font-size: 18px; margin: 0; }
+.header__repo, .header__branch { font-size: 13px; color: var(--muted); }
+.header__repo strong, .header__branch strong { color: var(--text); font-family: ui-monospace, Menlo, monospace; }
+.badge { font-size: 12px; padding: 2px 8px; border-radius: 999px; border: 1px solid var(--border); }
+.badge--ok { color: #3fb950; border-color: #238636; }
+.badge--pending { color: #d29922; border-color: #9e6a03; }
+.badge--error { color: #f85149; border-color: #da3633; }
+.btn {
+  font: inherit; font-size: 13px; padding: 6px 12px; border-radius: 6px; cursor: pointer;
+  background: #21262d; color: var(--text); border: 1px solid var(--border);
+}
+.btn:hover:not(:disabled) { background: #30363d; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+.btn--danger:hover:not(:disabled) { border-color: #da3633; color: #f85149; }
+
+/* Graph */
+.graph-panel { position: absolute; inset: 0; }
+.graph-panel__placeholder {
+  height: 100%; display: flex; align-items: center; justify-content: center; color: var(--muted);
+}
+.graph-panel__placeholder--error { color: #f85149; }
+
+.commit-node {
+  width: 240px; height: 120px; padding: 8px 12px; border-radius: 10px;
+  background: var(--panel); border: 2px solid var(--branch-color, var(--border));
+  display: flex; flex-direction: column; gap: 4px; overflow: hidden;
+}
+.commit-node--head { box-shadow: 0 0 0 3px rgba(240, 246, 252, 0.25), 0 0 18px var(--branch-color); }
+.commit-node__labels { display: flex; flex-wrap: wrap; gap: 4px; min-height: 22px; max-height: 44px; overflow: hidden; }
+.commit-node__hash { font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: var(--branch-color); }
+.commit-node__message {
+  font-size: 13px; color: var(--text); display: -webkit-box; -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical; overflow: hidden; word-break: break-word;
+}
+.commit-node__handle { opacity: 0; }
+.chip {
+  font-size: 11px; font-family: ui-monospace, Menlo, monospace; padding: 1px 7px; border-radius: 999px;
+  color: #0d1117; background: var(--chip-color, #8b949e); white-space: nowrap; max-width: 100%;
+  overflow: hidden; text-overflow: ellipsis;
+}
+.chip--current { outline: 2px solid #f0f6fc; font-weight: 700; }
+.chip--head { background: #f0f6fc; color: #0d1117; font-weight: 700; }
+
+/* Terminal */
+.terminal-panel {
+  height: 260px; flex: none; background: #0d1117; border-top: 1px solid var(--border); padding: 8px 12px;
+}
+.terminal-panel__xterm { height: 100%; width: 100%; }
