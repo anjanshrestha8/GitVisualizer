@@ -41,3 +41,5 @@ Thumbs.db
 
 # Cursor
 .cursor/
+
+package-lock.json
