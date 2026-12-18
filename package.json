@@ -18,8 +18,7 @@
     "buffer": "^6.0.3",
     "isomorphic-git": "^1.45.13",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1",
-    "zustand": "^5.1.0"
+    "react-dom": "^19.3.1"
   },
   "devDependencies": {
     "@vitejs/plugin-react": "^6.3.1",

@@ -1,23 +1,21 @@
 import { useEffect, useRef } from 'react';
 import '@xterm/xterm/css/xterm.css';
 import { createTerminal } from '../../terminal/terminal.js';
-import { useRepositoryStore } from '../../store/repository-store.js';
 
-const getBranch = () => {
-  const head = useRepositoryStore.getState().repoState?.head;
-  if (!head) return '…';
-  return head.type === 'detached' ? `detached@${head.commit?.slice(0, 7)}` : head.name;
-};
-
-export default function Terminal({ repoName, resetCount }) {
+export default function Terminal({ repoName, resetCount, runCommand, getBranch }) {
   const containerRef = useRef(null);
   const controllerRef = useRef(null);
-  const branch = useRepositoryStore((s) => (s.repoState ? getBranch() : '…'));
+  const runCommandRef = useRef(runCommand);
+  const getBranchRef = useRef(getBranch);
+  runCommandRef.current = runCommand;
+  getBranchRef.current = getBranch;
+
+  const branch = getBranch();
 
   useEffect(() => {
     const controller = createTerminal(containerRef.current, {
-      execute: (line) => useRepositoryStore.getState().runCommand(line),
-      getBranch,
+      execute: (line) => runCommandRef.current(line),
+      getBranch: () => getBranchRef.current(),
       repoName,
     });
     controllerRef.current = controller;
@@ -27,7 +25,7 @@ export default function Terminal({ repoName, resetCount }) {
     };
   }, [repoName]);
 
-  // Keep the prompt's branch indicator in sync with the store.
+  // Keep the prompt's branch indicator in sync after reset or a branch command.
   useEffect(() => {
     controllerRef.current?.refreshPrompt();
   }, [branch]);

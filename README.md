@@ -73,7 +73,7 @@ Terminal input
   -> terminal/command-dispatcher  route it to the Git engine
   -> git-engine                   isomorphic-git + Lightning FS
   -> getRepositoryState()         normalized JSON snapshot
-  -> store/repository-store       Zustand
+  -> hooks/useGitRepository       component state in App, passed down as props
   -> visualization/graph-builder  state -> React Flow nodes/edges
   -> visualization/graph-layout   Dagre positions
   -> components/CommitGraph       React Flow
@@ -100,8 +100,7 @@ src/
 ├── visualization/
 │   ├── graph-builder.js    repository state -> nodes and edges (no coordinates)
 │   └── graph-layout.js     Dagre layout
-├── store/repository-store.js   Zustand store (serializes Git operations)
-├── hooks/useGitRepository.js   boots the repo, exposes state and actions
+├── hooks/useGitRepository.js   component state for the snapshot, plus a queue for Git operations
 ├── utils/colors.js         stable per-branch colors
 ├── App.jsx
 └── main.jsx

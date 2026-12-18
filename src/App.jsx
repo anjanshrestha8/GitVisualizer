@@ -5,7 +5,7 @@ import { useGitRepository } from './hooks/useGitRepository.js';
 import { REPO_NAME } from './git-engine/index.js';
 
 export default function App() {
-  const { status, error, repoState, resetCount, reset } = useGitRepository();
+  const { status, error, repoState, resetCount, reset, runCommand, getBranch } = useGitRepository();
 
   return (
     <div className="app">
@@ -19,7 +19,7 @@ export default function App() {
           <CommitGraph repoState={repoState} loading={status === 'loading'} />
         )}
       </main>
-      <Terminal repoName={REPO_NAME} resetCount={resetCount} />
+      <Terminal repoName={REPO_NAME} resetCount={resetCount} runCommand={runCommand} getBranch={getBranch} />
     </div>
   );
 }
